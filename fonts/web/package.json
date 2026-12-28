@@ -1,9 +1,18 @@
 {
   "name": "quarela-font",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Quarela Display and Quarela Text, self-hosted WOFF2 fonts and CSS",
   "author": "JoaEinsson (https://github.com/JoaEinsson)",
   "license": "OFL-1.1",
+  "homepage": "https://github.com/JoaEinsson/quarela-font#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoaEinsson/quarela-font.git",
+    "directory": "fonts/web"
+  },
+  "bugs": {
+    "url": "https://github.com/JoaEinsson/quarela-font/issues"
+  },
   "keywords": ["quarela", "woff2", "variable-font", "typography"],
   "style": "./variable/quarela-variable.css",
   "sideEffects": ["**/*.css"],
