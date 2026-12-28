@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarela 2.0 · Type tester</title>
+<style>
+FONTS_HERE
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#112f2c;--accent:#8a4020;--line:#cbbeb0;font:16px/1.55 'Quarela Text',sans-serif;font-synthesis:none}
+body.dark{color:#fff9ec;background:#102724;--line:#64454f;--accent:#ffbc88;color-scheme:dark}
+main{max-width:1300px;width:90%;margin:auto;padding-bottom:48px}header,nav,.options,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:26px 0 20px;border-bottom:1px solid var(--line)}h1{font:300 clamp(38px,6vw,72px)/1.1 'Quarela Display';margin:0}
+small,.tag,footer{font:12px/1.6 system-ui;letter-spacing:.11em;color:var(--accent);text-transform:uppercase}nav{justify-content:flex-start;gap:8px;margin:14px 0 25px}
+textarea,button,select{font:inherit;color:inherit;border:1px solid var(--line);background:transparent;padding:9px 14px;border-radius:4px}
+button,select,input{cursor:pointer;accent-color:var(--accent)}button:hover,button:focus-visible{color:var(--accent);border-color:currentColor}
+textarea{display:block;width:100%;margin-top:8px;resize:vertical;font-size:22px}input[type=range]{width:min(190px,42vw);vertical-align:middle}label{display:inline-flex;gap:7px;align-items:center}
+.bar{margin-top:27px}output{min-width:52px}.options{margin:0 0 26px;justify-content:flex-start;column-gap:24px}section{padding:22px 0;border-top:1px solid var(--line)}
+.proof{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.26;margin:14px 0 0;padding:0 .13em;font-kerning:normal}
+.display{font-family:'Quarela Display',sans-serif;font-weight:300}.text{font-family:'Quarela Text',sans-serif;font-weight:400}
+article{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+h2{font:300 clamp(48px,6vw,91px)/1.04 'Quarela Display';margin:0}article p{font-size:19px;line-height:1.55;margin:0;max-width:49ch}
+article p:first-letter{font:300 4.15em/.99 'Quarela Display';font-feature-settings:"ss03" 1;float:left;margin:.035em .1em 0 0}footer{border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:720px){article{grid-template-columns:1fr}header small{display:none}.options{column-gap:15px}button,select{padding:7px 9px}}
+.base{opacity:.76;padding-top:14px;border-top:1px dotted var(--line)}
+.compare .proof:before{content:'Selected features';display:block;color:var(--accent);font:11px/1.8 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.compare .base:before{content:'Features off'}
+[hidden]{display:none!important}body.dark select option{background:#102724}
+.special{padding:16px;background:#8a415610;border-block:1px solid var(--line)}
+.proof{display:flow-root}
+.drop{float:left;margin:.06em .095em .04em 0;font-size:3.82em;line-height:1.04;color:var(--accent);font-feature-settings:"ss03" 1;letter-spacing:0}
+.weight{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 23px;padding:17px 20px;color:#fff2ce;background:#112f2c;border-radius:3px}
+.weight label{flex:1 1 282px;justify-content:space-between}
+.weight output{text-align:right;min-width:2.3em;font-variant-numeric:tabular-nums}
+.weight input{accent-color:#efac79;flex-grow:1}nav button{font-size:15px;padding:6px 10px}
+select{max-width:100%}.options{row-gap:11px;margin-bottom:18px}
+.options.special{padding:10px 0;background:transparent}
+section{padding:18px 0}.proof{margin-top:6px}
+article{padding-top:42px}
+#mode{max-width:100%} .weight input[type=range]{min-width:55px;width:46%}
+@media(max-width:720px){.options{gap:12px}.weight{padding:12px}.options label{max-width:100%}.options select{min-width:0}header h1{font-size:44px}}
+</style>
+<main>
+<header><h1>Quarela</h1><small>Type tester &nbsp; / &nbsp; 2.0</small><button id="theme">Dark mode</button></header>
+<div class="bar"><label class="tag" for="sample">Type your own sample</label><button id="reset">Reset</button></div>
+<textarea rows="2" id="sample" spellcheck="false">Quarter past six</textarea>
+<nav aria-label="Samples"><button data-s="Quarter past six" data-z="72" data-preset="variable">Weights</button>
+<button data-s="A GREY QUARTER" data-z="62" data-preset="ss01">A R Q G</button>
+<button data-s="a grey morning" data-z="67" data-preset="ss02">a g y</button>
+<button data-s="Quarter past six. The first boat crossed the bay before the streetlights went out." data-z="26" data-preset="first">Drop cap</button>
+<button data-s="A R Q G É Ç Ã O" data-z="82" data-preset="allcaps">Initials</button>
+<button data-s="Office flowers   fi  fl  ff  ffi  ffl" data-z="54" data-preset="liga">Ligatures</button>
+<button data-s="São Luís   •   Summer issue" data-z="59" data-preset="smcp">Small caps</button>
+<button data-s="In 1937, aged 24" data-z="63" data-preset="onum">Oldstyle</button>
+<button data-s="1/2   3/4   12/35   5/16   3 1/8" data-z="65" data-preset="frac">Fractions</button>
+<button data-s="R$ 112,18&#10;R$ 898,99" data-z="45" data-preset="tnum">Columns</button>
+<button data-s="Calligraphy in the margins" data-z="62">Italics</button>
+<button data-s="RARE  RIVER  RETURN" data-z="70">Capital R</button>
+<button data-s="THE LAST FERRY" data-z="74">Headlines</button>
+<button data-s="Açúcar, raízes, silêncio e memória." data-z="48">Accents</button>
+<button data-s="Às três da tarde, a luz atravessou as cortinas. Abri o livro na página marcada e reli, em voz baixa, as primeiras linhas de uma história que já sabia de cor." data-z="20">Paragraph</button>
+<button data-s="0123456789   R$ 1.350,00   25%" data-z="53">Numbers</button></nav>
+<div class="options">
+<select id="mode" aria-label="Font"><option value="variable">Variable · Display and Text</option><option value="showD">Variable · Display</option><option value="showT">Variable · Text</option><option value="both">All 12 static styles</option><option value="pairedD">Display · Light and Light Italic</option><option value="pairedDR">Display · Regular and Italic</option><option value="pairedT">Text · Regular and Italic</option><option value="pairedM">Text · Medium and Medium Italic</option><option value="pairedS">Text · SemiBold and SemiBold Italic</option><option value="pairedB">Text · Bold and Bold Italic</option>OPTIONS_HERE</select>
+<label>Size <input type="range" min="9" max="240" id="size" value="124"><output for="size" id="show"></output></label>
+<label><input type="checkbox" id="caps">All caps</label><label><input type="checkbox" id="kern" checked>Kerning</label>
+</div>
+<div class="weight" id="axes">
+<label id="wdlabel">Display <input id="wd" type="range" min="300" max="400" value="335" step="1"><output id="wdn" for="wd">335</output></label>
+<label id="wtlabel">Text <input id="wt" type="range" min="400" max="700" value="465" step="1"><output id="wtn" for="wt">465</output></label>
+</div>
+<div class="options special" role="group" aria-label="Stylistic sets">
+<label><input type="checkbox" id="upper">Alternate capitals</label>
+<label><input type="checkbox" id="lower">Alternate lowercase</label>
+<label>Framed initials <select id="orn"><option value="off">Off</option><option value="first">First letter only</option><option value="allcaps">All capitals</option></select></label>
+</div>
+<div class="options" role="group" aria-label="OpenType features">
+<label><input type="checkbox" id="liga" checked>Ligatures</label>
+<label>Small caps <select id="sc"><option value="off">Off</option><option value="smcp">Lowercase only</option><option value="all">All letters</option></select></label>
+<label>Figures <select id="num"><option value="off">Default</option><option value="onum">Oldstyle</option><option value="tnum">Tabular</option></select></label>
+<label><input type="checkbox" id="frac">Fractions</label>
+<label><input type="checkbox" id="compare" checked>Compare</label></div>
+SECTIONS_HERE
+<article><h2>A summer<br><em>portrait</em></h2><p>I was looking for a key in the kitchen drawer when I found <b>an old <em>photograph</em></b>. On the back, <span style="font-weight:500">in blue ink</span>, someone had written down the exact time <em>the rain began</em>.</p></article>
+<footer>Quarela &nbsp; / &nbsp; 2.0 &nbsp; · &nbsp; 352 characters per style &nbsp; · &nbsp; Offline specimen &nbsp; · &nbsp; JoaEinsson</footer><details><summary>License</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">OFL_HERE</pre></details>
+</main>
+<script>
+const el=x=>document.getElementById(x),s=el('sample'),size=el('size'),caps=el('caps'),kern=el('kern'),mode=el('mode');
+const lig=el('liga'),sc=el('sc'),num=el('num'),frac=el('frac'),cmp=el('compare');
+const up=el('upper'),low=el('lower'),orn=el('orn');
+const wd=el('wd'),wt=el('wt'),dynamic=['vd','vdi','vt','vti'];
+function preset(t){
+ if(t==='variable'){mode.value='variable';wd.value=335;wt.value=465}
+ up.checked=t==='ss01'||t==='variable';low.checked=t==='ss02';orn.value=['first','allcaps'].includes(t)?t:'off';
+ lig.checked=true;sc.value=t==='smcp'?'smcp':'off';num.value=['tnum','onum'].includes(t)?t:'off';
+ frac.checked=t==='frac';cmp.checked=t!=="variable";
+}
+function update(){
+ document.body.classList.toggle('compare',cmp.checked);
+ const opts={ss01:+up.checked,ss02:+low.checked,ss03:+(orn.value==="allcaps"),liga:+lig.checked,smcp:+(sc.value!=='off'),c2sc:+(sc.value==='all'),onum:+(num.value==='onum'),tnum:+(num.value==='tnum'),frac:+frac.checked};
+ const features=active=>Object.entries(opts).map(([k,v])=>'"'+k+'" '+(active?v:0)).join(',');
+ const txt=caps.checked?s.value.toLocaleUpperCase('pt-BR'):s.value;
+ el('show').textContent=size.value+' px';
+ el('axes').hidden=!['showD','showT','variable'].includes(mode.value);
+ el('wdlabel').hidden=mode.value==='showT';el('wtlabel').hidden=mode.value==='showD';
+ el('wdn').textContent=wd.value;el('wtn').textContent=wt.value;
+ for(const name of KEYS_HERE){
+  const sec=el(name),p=sec.querySelector('.proof');
+  const lists={variable:dynamic,showD:['vd','vdi'],showT:['vt','vti'],pairedDR:['strongdisplay','displayitalic'],pairedM:['medium','mediumitalic'],pairedS:['semibold','semibolditalic'],pairedD:['display','cursive'],pairedT:['text','italic'],pairedB:['bold','bolditalic']};
+  sec.hidden=mode.value==='both'?dynamic.includes(name):mode.value!==name&&!(lists[mode.value]||[]).includes(name);
+  const ref=sec.querySelector('.base');
+  ref.hidden=!cmp.checked;
+  for(const target of [p,ref]){
+   if(dynamic.includes(name)){
+    const weight=name.startsWith('vd')?wd.value:wt.value;
+    el(name+'w').textContent=weight;target.style.fontWeight=String(weight);
+    target.style.fontVariationSettings='"wght" '+weight;
+   }
+   target.textContent=txt;
+   if(target===p && orn.value==='first'){
+    const content=txt.normalize('NFC'),match=/[A-Za-zÀ-ÖØ-öø-ſ]/u.exec(content);
+    if(match){
+     const ch=document.createElement('span');ch.className='drop';ch.textContent=match[0];
+     target.replaceChildren(content.slice(0,match.index),ch,content.slice(match.index+1))
+    }
+   }
+   target.style.fontSize=size.value+'px';target.style.lineHeight=(+size.value<30||orn.value==='first')?'1.55':'1.26';target.style.fontKerning=kern.checked?'normal':'none';target.style.fontFeatureSettings=features(target===p)
+  }
+ }
+}
+function reset(){preset("variable");s.value='Quarter past six';mode.value='variable';caps.checked=false;kern.checked=true;size.value=Math.max(24,Math.min(80,Math.floor(innerWidth*.105)));document.body.classList.remove('dark');el('theme').textContent='Dark mode';update()}
+el('reset').onclick=reset;
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{preset(b.dataset.preset);s.value=b.dataset.s;size.value=Math.min(+b.dataset.z,Math.max(24,Math.round(innerWidth*.092)));caps.checked=false;update()});
+el('theme').onclick=e=>{e.target.textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'};
+for(const x of [s,size,caps,kern,mode,sc,lig,num,frac,cmp,up,low,orn,wd,wt])x.oninput=update;
+reset();
+</script></html>

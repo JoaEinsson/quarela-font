@@ -1,0 +1,23 @@
+Quarela 2.0
+JoaEinsson
+
+To try Quarela, open docs/index.html in a browser. It works offline.
+For a full page with both families, open examples/article.html.
+
+Desktop
+  Install the four TTF files from fonts/variable for adjustable weights.
+  If your app needs fixed weights, choose fonts/ttf OR fonts/otf.
+  The two static folders contain the same twelve styles.
+
+Web
+  Copy fonts/web, including OFL.txt. Link to variable/quarela-variable.css
+  for variable weights or static/quarela.css for the twelve fixed styles.
+  Keep the WOFF2 files next to their stylesheet.
+
+Typesetting
+  For a first proof, try Display Light at 56 pt and Text Regular at 11 pt.
+  The variable ranges are 300 to 400 for Display and 400 to 700 for Text.
+  Try ss01 on the headline and ss03 on its opening letter only.
+
+License
+  SIL Open Font License 1.1. See OFL.txt for the terms.

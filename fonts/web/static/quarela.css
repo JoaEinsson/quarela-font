@@ -1,0 +1,36 @@
+@font-face{font-family:"Quarela Display";font-weight:300;font-style:normal;font-display:swap;src:url("./QuarelaDisplay-Light.woff2") format("woff2")}
+@font-face{font-family:"Quarela Display";font-weight:300;font-style:italic;font-display:swap;src:url("./QuarelaDisplay-LightItalic.woff2") format("woff2")}
+@font-face{font-family:"Quarela Display";font-weight:400;font-style:normal;font-display:swap;src:url("./QuarelaDisplay-Regular.woff2") format("woff2")}
+@font-face{font-family:"Quarela Display";font-weight:400;font-style:italic;font-display:swap;src:url("./QuarelaDisplay-Italic.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:400;font-style:normal;font-display:swap;src:url("./QuarelaText-Regular.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:400;font-style:italic;font-display:swap;src:url("./QuarelaText-Italic.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:500;font-style:normal;font-display:swap;src:url("./QuarelaText-Medium.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:500;font-style:italic;font-display:swap;src:url("./QuarelaText-MediumItalic.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:600;font-style:normal;font-display:swap;src:url("./QuarelaText-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:600;font-style:italic;font-display:swap;src:url("./QuarelaText-SemiBoldItalic.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:700;font-style:normal;font-display:swap;src:url("./QuarelaText-Bold.woff2") format("woff2")}
+@font-face{font-family:"Quarela Text";font-weight:700;font-style:italic;font-display:swap;src:url("./QuarelaText-BoldItalic.woff2") format("woff2")}
+
+.quarela-display {
+  font-family: "Quarela Display", sans-serif;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.quarela-text {
+  font-family: "Quarela Text", sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.quarela-initial {
+  display: flow-root;
+}
+.quarela-initial::first-letter {
+  float: left;
+  font-family: "Quarela Display", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  font-size: 3.82em;
+  line-height: 1.04;
+  margin: .06em .095em .04em 0;
+  font-feature-settings: "ss03" 1;
+}

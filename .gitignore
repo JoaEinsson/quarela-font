@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.tgz
+*.log
+*.gaps
+dist/
+sources/release/
+sources/work/
+sources/variable/
