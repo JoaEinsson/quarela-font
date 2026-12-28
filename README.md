@@ -6,9 +6,9 @@ Quarela started with a magazine page. The headline needed a fine line, the openi
 
 That last part is why there are two cuts. **Display** keeps the thin crossbars and the sharp changes in stroke width. **Text** has a taller lowercase and sturdier strokes. Set a line of each at the same size and look at the opening of the *e*.
 
-[Try the fonts offline](docs/index.html) · [Read a sample article](examples/article.html) · [Build from source](BUILD.md)
+[Try the fonts online](https://joaeinsson.github.io/quarela-font/) · [Read a sample article](examples/article.html) · [Build from source](BUILD.md)
 
-Download the repository and open either HTML file in a browser. The tester works on its own. The article reads the web fonts from the neighbouring `fonts` folder.
+The tester also works offline from [docs/index.html](docs/index.html). Download the repository to open the sample article, which reads the web fonts from the neighbouring `fonts` folder.
 
 ## Pick a cut
 
@@ -50,7 +50,13 @@ h1 {
 
 The long tail on the *Q* comes from `ss01`. The `quarela-initial` class applies `ss03` to the first letter only. Put that feature on the whole paragraph and every letter that has a frame will get one.
 
-For fixed weights, use [quarela.css](fonts/web/static/quarela.css) and drop “Variable” from the family names. For a bundler, see the [web package](fonts/web/README.md).
+For fixed weights, use [quarela.css](fonts/web/static/quarela.css) and drop “Variable” from the family names.
+
+With a bundler, install [`quarela-font`](https://www.npmjs.com/package/quarela-font) via `npm install quarela-font` (see the [web package](fonts/web/README.md)), or link directly from jsDelivr:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quarela-font@2/variable/quarela-variable.css">
+```
 
 ## Letterforms
 
